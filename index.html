@@ -1,0 +1,199 @@
+<!--MACEDA OSORIO CARLOS EDUARDO
+SERRANO  MARTINEZ ALFREDO BRAYAN
+5 "C" MATUTINO
+PLAYCARD
+Sitio web enfocado a la venta de Gift Cards (Codigos de un solo uso).-->
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta name="description" content="Compra tarjetas de regalo digitales">
+  <title>Play Card - Tarjetas de Regalo Digitales</title>
+  <link rel="icon" type="image/png" href="logo.png">
+
+  <!-- Estilos -->
+  <link rel="stylesheet" href="main.css">
+  <link rel="stylesheet" href="catalog.css">
+</head>
+
+<body>
+  <!-- Header -->
+  <header class="header">
+    <div class="container">
+      <div class="header-content">
+        <a href="index.html" class="logo">
+          <img src="logo.png" alt="Play Card Logo" class="logo-image">
+          Play Card
+        </a>
+
+        <nav class="nav">
+          <a href="#catalogo" class="nav-link">Catálogo</a>
+          <a href="admin.html" class="nav-link">Admin</a>
+          <button class="btn btn-primary cart-button" id="cartBtn">
+            🛒 Carrito
+            <span class="cart-badge" id="cartBadge" style="display: none;">0</span>
+          </button>
+        </nav>
+      </div>
+    </div>
+
+    <!-- Cart Dropdown -->
+    <div class="cart-dropdown" id="cartDropdown">
+      <div id="cartEmpty" class="cart-empty">
+        <div class="cart-empty-icon">🛒</div>
+        <p>Tu carrito está vacío</p>
+      </div>
+
+      <div id="cartItems" class="cart-items"></div>
+
+      <div class="cart-total">
+        <div>
+          <div class="cart-total-label">Subtotal:</div>
+          <div class="text-muted" style="font-size: 0.875rem;">IVA (16%):</div>
+        </div>
+        <div style="text-align: right;">
+          <div class="cart-total-amount" id="cartSubtotal">$0.00</div>
+          <div class="text-muted" style="font-size: 0.875rem;" id="cartTax">$0.00</div>
+        </div>
+      </div>
+
+      <div
+        style="border-top: 1px solid rgba(255, 255, 255, 0.1); padding-top: var(--space-md); margin-bottom: var(--space-md);">
+        <div class="flex-between">
+          <div class="cart-total-label">Total:</div>
+          <div class="cart-total-amount" id="cartTotal">$0.00</div>
+        </div>
+      </div>
+
+      <button class="btn btn-success" id="checkoutBtn" style="width: 100%;" disabled>
+        Proceder al Pago
+      </button>
+    </div>
+  </header>
+
+  <!-- Hero Section -->
+  <section class="hero">
+    <div class="container">
+      <h1>Tarjetas de Regalo Digitales</h1>
+      <p>Compra tarjetas de regalo de tus marcas favoritas. Entrega instantánea por email.</p>
+      <p>Cada tarjeta de regalo contiene un código único que está diseñado para utilizarse una sola vez.
+        Esto significa que, en el momento en que el código sea ingresado y validado en la plataforma correspondiente,
+        quedará automáticamente inhabilitado para futuros usos. Una vez redimido,
+        el código pierde vigencia y no podrá volver a emplearse o canjear.
+        Por esta razón, es importante asegurarse de usarlo en la cuenta o servicio correcto,
+        ya que después de su activación no habrá posibilidad de reutilizarlo ni transferirlo. </p>
+    </div>
+  </section>
+
+  <!-- Filtros -->
+  <section class="container" id="catalogo">
+    <div class="filters">
+      <div class="filters-content">
+        <div class="search-box">
+          <span class="search-icon">🔍</span>
+          <input type="text" class="input" id="searchInput" placeholder="Buscar tarjetas de regalo...">
+        </div>
+
+        <div class="filter-group">
+          <label class="filter-label">Categoría:</label>
+          <select class="input" id="categoryFilter">
+            <option value="all">Todas</option>
+            <option value="gaming">Gaming</option>
+            <option value="streaming">Streaming</option>
+            <option value="shopping">Shopping</option>
+            <option value="music">Música</option>
+            <option value="apps">Apps</option>
+          </select>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- Catálogo -->
+  <section class="catalog">
+    <div class="container">
+      <div class="catalog-header">
+        <h2 class="catalog-title">Productos Disponibles</h2>
+        <div class="catalog-count" id="catalogCount">0 productos</div>
+      </div>
+
+      <div class="products-grid" id="productsGrid">
+        <!-- Los productos se cargarán dinámicamente -->
+      </div>
+    </div>
+  </section>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container">
+      <div class="footer-content">
+        <div class="footer-section">
+          <h4>Play Card</h4>
+          <p>Tu tienda de confianza para tarjetas de regalo digitales. Entrega instantánea y segura.</p>
+        </div>
+
+        <div class="footer-section">
+          <h4>Categorías</h4>
+          <ul>
+            <li><a href="#gaming">Gaming</a></li>
+            <li><a href="#streaming">Streaming</a></li>
+            <li><a href="#shopping">Shopping</a></li>
+            <li><a href="#music">Música</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Ayuda</h4>
+          <ul>
+            <li><a href="#faq">Preguntas Frecuentes</a></li>
+            <li><a href="#contact">Contacto</a></li>
+            <li><a href="#terms">Términos y Condiciones</a></li>
+            <li><a href="#privacy">Política de Privacidad</a></li>
+          </ul>
+        </div>
+
+        <div class="footer-section">
+          <h4>Métodos de Pago</h4>
+          <p>💳 Tarjeta de Crédito/Débito<br>
+            💰 PayPal<br>
+            🏦 Transferencia Bancaria</p>
+        </div>
+      </div>
+
+      <div class="footer-bottom">
+        <p>&copy; 2024 Play Card. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <!-- Modal de Producto -->
+  <div class="modal" id="productModal">
+    <div class="modal-content">
+      <div class="modal-header">
+        <h2>Detalles del Producto</h2>
+        <button class="modal-close">&times;</button>
+      </div>
+      <div class="product-modal-body" id="productModalBody">
+        <!-- Contenido dinámico -->
+      </div>
+    </div>
+  </div>
+
+  <!-- Scripts -->
+  <script src="config.js"></script>
+  <script src="storage.js"></script>
+  <script src="cart.js"></script>
+  <script src="catalog.js"></script>
+
+  <script>
+    // Inicializar aplicación
+    document.addEventListener('DOMContentLoaded', function () {
+      initCart();
+      initCatalog();
+    });
+  </script>
+</body>
+
+</html>

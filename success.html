@@ -1,0 +1,151 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Compra exitosa - GiftCard Store">
+    <title>¡Compra Exitosa! - Play Card Store</title>
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700&display=swap"
+        rel="stylesheet">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="checkout.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="logo.png" alt="Play Card Logo" class="logo-image">
+                    Play Card Store
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <!-- Success Container -->
+    <div class="success-container">
+        <div class="success-card">
+            <div class="success-icon">✓</div>
+
+            <h1 class="success-title">¡Compra Exitosa!</h1>
+
+            <p class="success-message">
+                Gracias por tu compra. Hemos enviado tus códigos de regalo a tu email.
+                También puedes verlos a continuación.
+            </p>
+
+            <div class="success-details" id="orderDetails">
+                <!-- Detalles dinámicos -->
+            </div>
+
+            <div class="success-codes" id="giftCodes">
+                <h3 class="success-codes-title">Tus Códigos de Regalo</h3>
+                <div id="codesList">
+                    <!-- Códigos dinámicos -->
+                </div>
+            </div>
+
+            <div class="alert alert-info">
+                <strong>📧 Email Enviado</strong><br>
+                Hemos enviado una copia de estos códigos a tu correo electrónico.
+                Por favor revisa tu bandeja de entrada y spam.
+            </div>
+
+            <div class="success-actions">
+                <a href="index.html" class="btn btn-primary">
+                    🏠 Volver al Inicio
+                </a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 Play Card Store. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="storage.js"></script>
+
+    <script>
+        // Cargar detalles de la orden
+        document.addEventListener('DOMContentLoaded', () => {
+            const orderData = sessionStorage.getItem('lastOrder');
+
+            if (!orderData) {
+                window.location.href = 'index.html';
+                return;
+            }
+
+            const order = JSON.parse(orderData);
+
+            // Mostrar detalles de la orden
+            const orderDetails = document.getElementById('orderDetails');
+            if (orderDetails) {
+                orderDetails.innerHTML = `
+          <div class="success-detail-row">
+            <span class="success-detail-label">Número de Orden:</span>
+            <span class="success-detail-value">${order.id}</span>
+          </div>
+          <div class="success-detail-row">
+            <span class="success-detail-label">Fecha:</span>
+            <span class="success-detail-value">${new Date(order.date).toLocaleString()}</span>
+          </div>
+          <div class="success-detail-row">
+            <span class="success-detail-label">Email:</span>
+            <span class="success-detail-value">${order.customer.email}</span>
+          </div>
+          <div class="success-detail-row">
+            <span class="success-detail-label">Total Pagado:</span>
+            <span class="success-detail-value"><strong>${currency}${order.total.toFixed(2)}</strong></span>
+          </div>
+        `;
+            }
+
+            // Mostrar códigos de regalo
+            const codesList = document.getElementById('codesList');
+            if (codesList && order.giftCodes) {
+                codesList.innerHTML = order.giftCodes.map(gc => `
+          <div class="code-item">
+            <div>
+              <div style="font-weight: 600; margin-bottom: 0.25rem;">${gc.productName}</div>
+              <div class="code-value">${gc.code}</div>
+            </div>
+            <button class="btn btn-secondary btn-icon" onclick="copyCode('${gc.code}')" title="Copiar código">
+              📋
+            </button>
+          </div>
+        `).join('');
+            }
+
+            // Limpiar sessionStorage después de mostrar
+            // sessionStorage.removeItem('lastOrder');
+        });
+
+        // Función para copiar código
+        function copyCode(code) {
+            navigator.clipboard.writeText(code).then(() => {
+                alert('Código copiado al portapapeles: ' + code);
+            }).catch(err => {
+                console.error('Error al copiar:', err);
+            });
+        }
+    </script>
+</body>
+
+</html>

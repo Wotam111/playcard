@@ -1,0 +1,303 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Panel - Play Card Store</title>
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700&display=swap"
+        rel="stylesheet">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="admin.css">
+</head>
+
+<body>
+    <!-- Login Page -->
+    <div id="loginPage" class="login-container">
+        <div class="login-card">
+            <div class="login-header">
+                <div class="login-icon">🔐</div>
+                <h1 class="login-title">Panel de Administración</h1>
+                <p class="login-subtitle">Ingresa tus credenciales para continuar</p>
+            </div>
+
+            <form id="loginForm">
+                <div class="input-group">
+                    <label class="input-label">Usuario</label>
+                    <input type="text" class="input" id="username" placeholder="admin" required>
+                </div>
+
+                <div class="input-group">
+                    <label class="input-label">Contraseña</label>
+                    <input type="password" class="input" id="password" placeholder="••••••••" required>
+                </div>
+
+                <div id="loginError" class="alert alert-error" style="display: none;"></div>
+
+                <button type="submit" class="btn btn-primary" style="width: 100%;">
+                    Iniciar Sesión
+                </button>
+            </form>
+
+            <div
+                style="margin-top: var(--space-md); text-align: center; color: var(--text-muted); font-size: 0.875rem;">
+                <p>Credenciales por defecto:</p>
+                <p><strong>Usuario:</strong> admin | <strong>Contraseña:</strong> admin123</p>
+            </div>
+        </div>
+    </div>
+
+    <!-- Admin Content -->
+    <div id="adminContent" style="display: none;">
+        <div class="admin-layout">
+            <!-- Sidebar -->
+            <aside class="sidebar">
+                <div class="sidebar-header">
+                    <div class="logo">
+                        <img src="logo.png" alt="Play Card Logo" class="logo-image">
+                        Play Card
+                    </div>
+                </div>
+
+                <nav>
+                    <ul class="sidebar-nav">
+                        <li class="sidebar-nav-item">
+                            <a href="#" class="sidebar-nav-link active" data-tab="dashboard">
+                                <span class="sidebar-nav-icon">📊</span>
+                                Estadísticas
+                            </a>
+                        </li>
+                        <li class="sidebar-nav-item">
+                            <a href="#" class="sidebar-nav-link" data-tab="products">
+                                <span class="sidebar-nav-icon">🎁</span>
+                                Productos
+                            </a>
+                        </li>
+                        <li class="sidebar-nav-item">
+                            <a href="#" class="sidebar-nav-link" data-tab="orders">
+                                <span class="sidebar-nav-icon">📦</span>
+                                Órdenes
+                            </a>
+                        </li>
+                    </ul>
+                </nav>
+
+                <div class="sidebar-footer">
+                    <button class="btn btn-secondary" id="logoutBtn" style="width: 100%;">
+                        🚪 Cerrar Sesión
+                    </button>
+                </div>
+            </aside>
+
+            <!-- Main Content -->
+            <main class="admin-main">
+                <!-- Dashboard Tab -->
+                <div id="dashboard" class="tab-content active">
+                    <div class="admin-header">
+                        <h1 class="admin-title">Estadísticas</h1>
+                        <a href="index.html" class="btn btn-secondary">Ver Tienda</a>
+                    </div>
+
+                    <div class="stats-grid">
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-label">Ingresos Totales</div>
+                                <div class="stat-icon">💰</div>
+                            </div>
+                            <div class="stat-value" id="totalRevenue">$0.00</div>
+                            <div class="stat-change positive">↗ Desde el inicio</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-label">Órdenes Totales</div>
+                                <div class="stat-icon">📦</div>
+                            </div>
+                            <div class="stat-value" id="totalOrders">0</div>
+                            <div class="stat-change positive">↗ Todas las órdenes</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-label">Productos</div>
+                                <div class="stat-icon">🎁</div>
+                            </div>
+                            <div class="stat-value" id="totalProducts">0</div>
+                            <div class="stat-change">En catálogo</div>
+                        </div>
+
+                        <div class="stat-card">
+                            <div class="stat-header">
+                                <div class="stat-label">Ventas Hoy</div>
+                                <div class="stat-icon">📈</div>
+                            </div>
+                            <div class="stat-value" id="todayRevenue">$0.00</div>
+                            <div class="stat-change positive">↗ Últimas 24h</div>
+                        </div>
+                    </div>
+
+                    <div class="card">
+                        <h3>Bienvenido al Panel de Administración</h3>
+                        <p>Desde aquí puedes gestionar productos, ver órdenes y administrar tu sitio de venta de
+                            tarjetas de regalo. </p>
+                    </div>
+                </div>
+
+                <!-- Products Tab -->
+                <div id="products" class="tab-content">
+                    <div class="admin-header">
+                        <h1 class="admin-title">Gestión de Productos</h1>
+                        <button class="btn btn-primary" id="addProductBtn">
+                            ➕ Nuevo Producto
+                        </button>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">Todos los Productos</h3>
+                        </div>
+                        <table class="table" id="productsTable">
+                            <thead>
+                                <tr>
+                                    <th>Icono</th>
+                                    <th>Nombre</th>
+                                    <th>Categoría</th>
+                                    <th>Precio</th>
+                                    <th>Stock</th>
+                                    <th>Destacado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Contenido dinámico -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+
+                <!-- Orders Tab -->
+                <div id="orders" class="tab-content">
+                    <div class="admin-header">
+                        <h1 class="admin-title">Gestión de Órdenes</h1>
+                    </div>
+
+                    <div class="table-container">
+                        <div class="table-header">
+                            <h3 class="table-title">Todas las Órdenes</h3>
+                        </div>
+                        <table class="table" id="ordersTable">
+                            <thead>
+                                <tr>
+                                    <th>ID Orden</th>
+                                    <th>Fecha</th>
+                                    <th>Cliente</th>
+                                    <th>Email</th>
+                                    <th>Items</th>
+                                    <th>Total</th>
+                                    <th>Estado</th>
+                                    <th>Acciones</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                <!-- Contenido dinámico -->
+                            </tbody>
+                        </table>
+                    </div>
+                </div>
+            </main>
+        </div>
+    </div>
+
+    <!-- Product Modal -->
+    <div class="modal" id="productModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h2>Nuevo Producto</h2>
+                <button class="modal-close">&times;</button>
+            </div>
+
+            <form id="productForm">
+                <input type="hidden" id="productId" name="id">
+
+                <div class="form-grid">
+                    <div class="input-group">
+                        <label class="input-label">Nombre del Producto</label>
+                        <input type="text" class="input" id="productName" name="name" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Categoría</label>
+                        <select class="input" id="productCategory" name="category" required>
+                            <option value="gaming">Gaming</option>
+                            <option value="streaming">Streaming</option>
+                            <option value="shopping">Shopping</option>
+                            <option value="music">Música</option>
+                            <option value="apps">Apps</option>
+                        </select>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Precio ($)</label>
+                        <input type="number" class="input" id="productPrice" name="price" min="0" step="0.01" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Stock</label>
+                        <input type="number" class="input" id="productStock" name="stock" min="0" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">Icono (Emoji)</label>
+                        <input type="text" class="input" id="productIcon" name="icon" placeholder="🎁" required>
+                    </div>
+
+                    <div class="input-group">
+                        <label class="input-label">
+                            <input type="checkbox" id="productFeatured" name="featured">
+                            Producto Destacado
+                        </label>
+                    </div>
+
+                    <div class="input-group form-grid-full">
+                        <label class="input-label">Descripción</label>
+                        <textarea class="input" id="productDescription" name="description" required></textarea>
+                    </div>
+                </div>
+
+                <div style="display: flex; gap: var(--space-sm); margin-top: var(--space-md);">
+                    <button type="submit" class="btn btn-primary" style="flex: 1;">
+                        Guardar Producto
+                    </button>
+                    <button type="button" class="btn btn-secondary" onclick="Admin.closeModal()">
+                        Cancelar
+                    </button>
+                </div>
+            </form>
+        </div>
+    </div>
+
+    <!-- Mobile Sidebar Toggle -->
+    <button class="sidebar-toggle" id="sidebarToggle">☰</button>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="storage.js"></script>
+    <script src="auth.js"></script>
+    <script src="admin.js"></script>
+
+    <script>
+        // Inicializar aplicación
+        document.addEventListener('DOMContentLoaded', () => {
+            initAdmin();
+        });
+    </script>
+</body>
+
+</html>

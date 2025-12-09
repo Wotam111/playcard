@@ -1,0 +1,73 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Resetear Play Card</title>
+    <style>
+        body {
+            font-family: Arial, sans-serif;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            min-height: 100vh;
+            background: linear-gradient(135deg, #1a1a2e, #16213e);
+            color: white;
+            text-align: center;
+        }
+
+        .container {
+            background: rgba(255, 255, 255, 0.1);
+            padding: 2rem;
+            border-radius: 1rem;
+            max-width: 500px;
+        }
+
+        button {
+            background: #8a2be2;
+            color: white;
+            border: none;
+            padding: 1rem 2rem;
+            font-size: 1.1rem;
+            border-radius: 0.5rem;
+            cursor: pointer;
+            margin: 1rem;
+        }
+
+        button:hover {
+            background: #9d4edd;
+        }
+
+        .success {
+            color: #4ade80;
+            margin-top: 1rem;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🔄 Resetear Play Card</h1>
+        <p>Este script limpiará el localStorage y recargará los productos con las descripciones actualizadas.</p>
+        <button onclick="resetData()">Resetear Datos</button>
+        <div id="message"></div>
+    </div>
+
+    <script>
+        function resetData() {
+            // Limpiar solo los productos del localStorage
+            localStorage.removeItem('products');
+
+            // Mostrar mensaje
+            document.getElementById('message').innerHTML = '<p class="success">✅ ¡Datos reseteados! Redirigiendo a la página principal...</p>';
+
+            // Redirigir después de 2 segundos
+            setTimeout(function () {
+                window.location.href = 'index.html';
+            }, 2000);
+        }
+    </script>
+</body>
+
+</html>

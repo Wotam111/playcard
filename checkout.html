@@ -1,0 +1,212 @@
+<!DOCTYPE html>
+<html lang="es">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="Completa tu compra de tarjetas de regalo digitales">
+    <title> Checkout - Play Card Store </title>
+    <link rel="icon" type="image/png" href="logo.png">
+
+    <!-- Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Outfit:wght@700&display=swap"
+        rel="stylesheet">
+
+    <!-- Estilos -->
+    <link rel="stylesheet" href="main.css">
+    <link rel="stylesheet" href="heckout.css">
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container">
+            <div class="header-content">
+                <a href="index.html" class="logo">
+                    <img src="logo.png" alt="Play Card Logo" class="logo-image">
+                    Play Card Store
+                </a>
+                <nav class="nav">
+                    <a href="index.html" class="nav-link">← Volver al Catálogo</a>
+                </nav>
+            </div>
+        </div>
+    </header>
+
+    <!-- Checkout Container -->
+    <div class="checkout-container">
+        <div class="container">
+            <h1 class="text-center mb-lg">Finalizar Compra</h1>
+
+            <div class="checkout-grid">
+                <!-- Formulario de Checkout -->
+                <div>
+                    <form id="checkoutForm">
+                        <!-- Información Personal -->
+                        <div class="checkout-section">
+                            <h2 class="checkout-section-title">
+                                <span class="checkout-section-number">1</span>
+                                Información Personal
+                            </h2>
+
+                            <div class="input-group">
+                                <label class="input-label">Nombre Completo *</label>
+                                <input type="text" class="input" name="fullName" placeholder="Juan Pérez" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label">Email *</label>
+                                <input type="email" class="input" name="email" placeholder="tu@email.com" required>
+                            </div>
+
+                            <div class="input-group">
+                                <label class="input-label">Teléfono (Opcional)</label>
+                                <input type="tel" class="input" name="phone" placeholder="+52 123 456 7890">
+                            </div>
+                        </div>
+
+                        <!-- Método de Pago -->
+                        <div class="checkout-section">
+                            <h2 class="checkout-section-title">
+                                <span class="checkout-section-number">2</span>
+                                Método de Pago
+                            </h2>
+
+                            <div class="payment-methods">
+                                <label class="payment-method selected">
+                                    <input type="radio" name="paymentMethod" value="card" checked>
+                                    <div class="payment-method-icon">💳</div>
+                                    <div class="payment-method-info">
+                                        <div class="payment-method-name">Tarjeta de Crédito/Débito</div>
+                                        <div class="payment-method-description">Visa, Mastercard, American Express</div>
+                                    </div>
+                                </label>
+
+                                <label class="payment-method">
+                                    <input type="radio" name="paymentMethod" value="paypal">
+                                    <div class="payment-method-icon">💰</div>
+                                    <div class="payment-method-info">
+                                        <div class="payment-method-name">PayPal</div>
+                                        <div class="payment-method-description">Paga con tu cuenta de PayPal</div>
+                                    </div>
+                                </label>
+
+                                <label class="payment-method">
+                                    <input type="radio" name="paymentMethod" value="transfer">
+                                    <div class="payment-method-icon">🏦</div>
+                                    <div class="payment-method-info">
+                                        <div class="payment-method-name">Transferencia Bancaria</div>
+                                        <div class="payment-method-description">Transferencia directa</div>
+                                    </div>
+                                </label>
+                            </div>
+
+                            <!-- Detalles de Tarjeta -->
+                            <div id="cardDetails" style="margin-top: var(--space-md);">
+                                <div class="input-group">
+                                    <label class="input-label">Número de Tarjeta</label>
+                                    <input type="text" class="input" name="cardNumber" placeholder="1234 5678 9012 3456"
+                                        maxlength="19">
+                                </div>
+
+                                <div class="card-input-group">
+                                    <div class="input-group">
+                                        <label class="input-label">Vencimiento</label>
+                                        <input type="text" class="input" name="cardExpiry" placeholder="MM/AA"
+                                            maxlength="5">
+                                    </div>
+
+                                    <div class="input-group">
+                                        <label class="input-label">CVV</label>
+                                        <input type="text" class="input" name="cardCVV" placeholder="123" maxlength="4">
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="btn btn-success"
+                            style="width: 100%; font-size: 1.125rem; padding: 1rem;">
+                            🔒 Completar Compra
+                        </button>
+                    </form>
+                </div>
+
+                <!-- Resumen de Orden -->
+                <div>
+                    <div class="order-summary">
+                        <h2 class="order-summary-title">Resumen de Orden</h2>
+
+                        <div class="order-items" id="orderItemsList">
+                            <!-- Items dinámicos -->
+                        </div>
+
+                        <div class="order-totals">
+                            <div class="order-total-row">
+                                <span class="order-total-label">Subtotal</span>
+                                <span class="order-total-value" id="orderSubtotal">$0.00</span>
+                            </div>
+
+                            <div class="order-total-row">
+                                <span class="order-total-label">IVA (16%)</span>
+                                <span class="order-total-value" id="orderTax">$0.00</span>
+                            </div>
+
+                            <div class="order-total-row">
+                                <span class="order-total-label">Entrega</span>
+                                <span class="order-total-value">Digital Instantánea</span>
+                            </div>
+
+                            <div class="order-total-row total">
+                                <span class="order-total-label">Total</span>
+                                <span class="order-total-value" id="orderTotal">$0.00</span>
+                            </div>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <strong>🔒 Pago Seguro</strong><br>
+                            Tus datos están protegidos con encriptación SSL de 256 bits.
+                        </div>
+
+                        <div class="alert alert-success">
+                            <strong>📧 Entrega Instantánea</strong><br>
+                            Recibirás tus códigos de regalo por email inmediatamente después del pago.
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-bottom">
+                <p>&copy; 2024 Play Card Store. Todos los derechos reservados.</p>
+            </div>
+        </div>
+    </footer>
+
+    <!-- Scripts -->
+    <script src="config.js"></script>
+    <script src="storage.js"></script>
+    <script src="payment.js"></script>
+
+    <script>
+        // Inicializar aplicación
+        document.addEventListener('DOMContentLoaded', () => {
+            initPayment();
+
+            // Manejar selección de método de pago
+            document.querySelectorAll('.payment-method').forEach(method => {
+                method.addEventListener('click', function () {
+                    document.querySelectorAll('.payment-method').forEach(m => m.classList.remove('selected'));
+                    this.classList.add('selected');
+                });
+            });
+        });
+    </script>
+</body>
+
+</html>
